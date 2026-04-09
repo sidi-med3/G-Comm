@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.StockController"
+      styleClass="stock-root"
+      spacing="0"
+      alignment="CENTER">
+
+    <padding>
+        <Insets top="30" right="40" bottom="28" left="40"/>
+    </padding>
+
+    <!-- ══════════════════════════════════════════
+         EN-TÊTE DE PAGE
+         ══════════════════════════════════════════ -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2p-package-variant"
+                      iconSize="24"
+                      iconColor="#6366f1"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Gestion des produits" styleClass="page-title"/>
+            <Label text="Gérez votre catalogue et suivez votre stock" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         KPI CARDS MODERNES
+         ══════════════════════════════════════════ -->
+    <HBox spacing="20" styleClass="kpi-grid">
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2p-package-variant"
+                              iconSize="24"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Produits" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalProduits" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <!-- <HBox alignment="CENTER_RIGHT" spacing="4" styleClass="kpi-trend">
+                <FontIcon iconLiteral="mdi2t-trending-up" iconSize="14" iconColor="#10b981"/>
+                <Label text="+12% vs mois dernier" styleClass="kpi-trend-label"/>
+            </HBox> -->
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2c-currency-usd"
+                              iconSize="24"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Valeur du Stock" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblValeurStock" text="0 DT" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Coût total d'achat" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fffbeb;">
+                    <FontIcon iconLiteral="mdi2a-alert"
+                              iconSize="24"
+                              iconColor="#f59e0b"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Alertes Stock" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblAlertes" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Produits sous seuil" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #f3e8ff;">
+                    <FontIcon iconLiteral="mdi2t-tag-multiple"
+                              iconSize="24"
+                              iconColor="#8b5cf6"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Catégories" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblCategories" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <!-- <Label text="Actives" styleClass="kpi-sub"/> -->
+        </VBox>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         ONGLETS
+         ══════════════════════════════════════════ -->
+    <TabPane fx:id="tabPane" VBox.vgrow="ALWAYS" styleClass="tab-pane-pro">
+
+        <!-- ═══ ONGLET PRODUITS ═══ -->
+        <Tab fx:id="tabProduits" text="📦 Produits" closable="false">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="20" right="0" bottom="0" left="0"/>
+                </padding>
+
+                <!-- Barre d'outils améliorée -->
+                <HBox spacing="14" alignment="CENTER_LEFT">
+
+                    <!-- Groupe recherche -->
+                    <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+                        <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                            <FontIcon iconLiteral="mdi2m-magnify"
+                                      iconSize="16"
+                                      iconColor="#94a3b8"/>
+                            <TextField fx:id="searchProduit"
+                                       promptText="Rechercher par nom, référence..."
+                                       styleClass="search-field-pro"
+                                       prefWidth="280"/>
+                        </HBox>
+                        <ComboBox fx:id="filterCategorie"
+                                  promptText="Toutes les catégories"
+                                  styleClass="combo-pro"
+                                  prefWidth="200"/>
+                        <Button text="Filtrer" styleClass="btn-filter" onAction="#handleResetFiltre">
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2f-filter-variant"
+                                          iconSize="14"
+                                          iconColor="#6366f1"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <!-- Groupe actions -->
+                    <HBox spacing="10">
+                        <Button styleClass="btn-icon" onAction="#handleActualiser">
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2r-reload"
+                                          iconSize="16"
+                                          iconColor="#64748b"/>
+                            </graphic>
+                        </Button>
+                        <Button styleClass="btn-icon">
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2d-download-outline"
+                                          iconSize="16"
+                                          iconColor="#64748b"/>
+                            </graphic>
+                        </Button>
+                        <Button text="+ Nouveau produit"
+                                styleClass="btn-primary-pro"
+                                onAction="#handleNouveauProduit"/>
+                    </HBox>
+
+                </HBox>
+
+                <!-- TableView Produits premium -->
+                <TableView fx:id="tableProduits"
+                           VBox.vgrow="ALWAYS"
+                           styleClass="table-premium"
+                           prefHeight="500">
+
+                    <columns>
+                        <TableColumn fx:id="colReference" text="Référence" prefWidth="120"/>
+                        <TableColumn fx:id="colNom" text="Nom" prefWidth="180"/>
+                        <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="140"/>
+                        <TableColumn fx:id="colPrixAchat" text="Prix Achat" prefWidth="120"/>
+                        <TableColumn fx:id="colPrixVente" text="Prix Vente" prefWidth="120"/>
+                        <TableColumn fx:id="colStock" text="Stock" prefWidth="100"/>
+                        <TableColumn fx:id="colSeuil" text="Seuil" prefWidth="90"/>
+                        <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+                        <TableColumn fx:id="colActions" text="Actions" prefWidth="180"/>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="16">
+                            <StackPane styleClass="empty-icon-pro">
+                                <FontIcon iconLiteral="mdi2p-package-variant-closed"
+                                          iconSize="56"
+                                          iconColor="#cbd5e1"/>
+                            </StackPane>
+                            <Label text="Aucun produit trouvé" styleClass="empty-text"/>
+                            <Button text="Ajouter un produit" styleClass="btn-primary-pro"/>
+                        </VBox>
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+        </Tab>
+
+        <!-- ═══ ONGLET CATÉGORIES ═══ -->
+        
+
+     
+        <Tab fx:id="tabCategories" text="Catégories" closable="false">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="20" right="0" bottom="0" left="0"/>
+                </padding>
+
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                        <FontIcon iconLiteral="mdi2m-magnify"
+                                  iconSize="16"
+                                  iconColor="#94a3b8"/>
+                        <TextField fx:id="searchCategorie"
+                                   promptText="Rechercher une catégorie..."
+                                   styleClass="search-field-pro"
+                                   prefWidth="320"/>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Nouvelle catégorie"
+                            styleClass="btn-primary-pro"
+                            onAction="#handleNouvelleCategorie"/>
+                </HBox>
+
+                <TableView fx:id="tableCategories"
+                           VBox.vgrow="ALWAYS"
+                           styleClass="table-premium"
+                           prefHeight="500">
+
+                    <columns>
+                        <TableColumn fx:id="colCatId" text="ID" prefWidth="100"/>
+                        <TableColumn fx:id="colCatNom" text="Nom" prefWidth="400"/>
+                        <TableColumn fx:id="colCatActions" text="Actions" prefWidth="200"/>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="16">
+                            <StackPane styleClass="empty-icon-pro">
+                                <FontIcon iconLiteral="mdi2t-tag-outline"
+                                          iconSize="56"
+                                          iconColor="#cbd5e1"/>
+                            </StackPane>
+                            <Label text="Aucune catégorie trouvée" styleClass="empty-text"/>
+                        </VBox>
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

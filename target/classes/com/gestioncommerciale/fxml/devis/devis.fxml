@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.gestioncommerciale.controllers.DevisController"
+      styleClass="stock-root"
+       spacing="0">
+
+       <padding><Insets top="24" right="28" bottom="20" left="28"/></padding>
+       <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2f-file-document-outline"
+                      iconSize="24"
+                      iconColor="#6366f1"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Gestion des devis" styleClass="page-title"/>
+            <Label text="Créez et suivez vos devis clients" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="20" styleClass="kpi-grid">
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2f-file-document-outline"
+                              iconSize="24"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Devis" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalDevis" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Tous les devis" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fffbeb;">
+                    <FontIcon iconLiteral="mdi2c-clock-outline"
+                              iconSize="24"
+                              iconColor="#f59e0b"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="En Attente" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblEnAttente" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="À traiter" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2c-check-circle"
+                              iconSize="24"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Acceptés" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblAcceptes" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Validés" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fef2f2;">
+                    <FontIcon iconLiteral="mdi2c-calendar-remove"
+                              iconSize="24"
+                              iconColor="#ef4444"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Expirés" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblExpires" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Non renouvelés" styleClass="kpi-sub"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="14" alignment="CENTER_LEFT" styleClass="kpi-grid">
+
+        <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+            <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2m-magnify"
+                          iconSize="16"
+                          iconColor="#94a3b8"/>
+                <TextField fx:id="searchDevis"
+                           promptText="Rechercher par numéro ou client..."
+                           styleClass="search-field-pro"
+                           prefWidth="260"/>
+            </HBox>
+            <ComboBox fx:id="filterStatut"
+                      styleClass="combo-pro"
+                      prefWidth="150"
+                      promptText="Tous les statuts"/>
+            <Button text="Filtrer" styleClass="btn-filter" onAction="#handleResetFiltres">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-filter-variant"
+                              iconSize="14"
+                              iconColor="#6366f1"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <HBox spacing="10">
+            <Button styleClass="btn-icon" onAction="#handleActualiser">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-reload"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button styleClass="btn-icon">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2d-download-outline"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button text="+ Nouveau devis"
+                    styleClass="btn-primary-pro"
+                    onAction="#handleNouveauDevis"/>
+        </HBox>
+
+    </HBox>
+
+       <TableView fx:id="tableDevis"
+               VBox.vgrow="ALWAYS"
+               styleClass="table-premium"
+               prefHeight="500">
+
+        <columns>
+            <TableColumn fx:id="colNumero" text="Numéro" prefWidth="130"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="160"/>
+            <TableColumn fx:id="colDateDevis" text="Date Devis" prefWidth="120"/>
+            <TableColumn fx:id="colDateValidite" text="Validité" prefWidth="120"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+            <TableColumn fx:id="colTotalHT" text="Total HT" prefWidth="110"/>
+            <TableColumn fx:id="colTotalTTC" text="Total TTC" prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="260"/>
+        </columns>
+
+        <placeholder>
+            <VBox alignment="CENTER" spacing="16">
+                <StackPane styleClass="empty-icon-pro">
+                    <FontIcon iconLiteral="mdi2f-file-document-outline"
+                              iconSize="56"
+                              iconColor="#cbd5e1"/>
+                </StackPane>
+                <Label text="Aucun devis trouvé" styleClass="empty-text"/>
+                <Button text="+ Nouveau devis" styleClass="btn-primary-pro" onAction="#handleNouveauDevis"/>
+            </VBox>
+        </placeholder>
+
+    </TableView>
+</VBox>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.gestioncommerciale.controllers.LoginController"
+           styleClass="login-root">
+
+    <VBox styleClass="login-card"
+          alignment="CENTER"
+          spacing="18"
+          maxWidth="360"
+          maxHeight="460">
+
+        <!-- Logo + branding -->
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="🏪"
+                   style="-fx-font-size: 32px; -fx-background-color: linear-gradient(to bottom right, #6366f1, #8b5cf6); -fx-background-radius: 12; -fx-padding: 6 12;"/>
+            <Label text="Gestion Commerciale"
+                   styleClass="login-title"/>
+            <Label text="Connectez-vous pour continuer"
+                   styleClass="login-subtitle"/>
+        </VBox>
+
+        <Separator styleClass="login-separator"/>
+
+        <!-- Champs -->
+        <VBox spacing="14" fillWidth="true">
+
+            <VBox spacing="5">
+                <Label text="NOM D'UTILISATEUR" styleClass="login-label"/>
+                <TextField fx:id="usernameField"
+                           promptText="Votre identifiant"
+                           styleClass="login-field"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="MOT DE PASSE" styleClass="login-label"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="••••••••"
+                               styleClass="login-field"/>
+            </VBox>
+
+            <Label fx:id="errorLabel"
+                   text=""
+                   styleClass="login-error"
+                   wrapText="true"/>
+
+        </VBox>
+
+        <!-- Bouton -->
+        <Button fx:id="loginButton"
+                text="Se connecter"
+                styleClass="login-button"
+                maxWidth="Infinity"
+                onAction="#handleLogin"/>
+
+    </VBox>
+
+</StackPane>

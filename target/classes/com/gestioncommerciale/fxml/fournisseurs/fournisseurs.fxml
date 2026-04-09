@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.FournisseurController"
+      styleClass="stock-root"
+      spacing="0">
+
+    <padding>
+        <Insets top="24" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <!-- ══════════════════════════════════════════
+         EN-TÊTE DE PAGE
+         ══════════════════════════════════════════ -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2f-factory"
+                      iconSize="24"
+                      iconColor="#6366f1"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Gestion des fournisseurs" styleClass="page-title"/>
+            <Label text="Gérez votre catalogue fournisseurs et suivez vos achats" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         KPI CARDS MODERNES
+         ══════════════════════════════════════════ -->
+    <HBox spacing="20" styleClass="kpi-grid">
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2f-factory"
+                              iconSize="24"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Fournisseurs" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalFournisseurs" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" spacing="4" styleClass="kpi-trend">
+                <FontIcon iconLiteral="mdi2t-trending-up" iconSize="14" iconColor="#10b981"/>
+                <Label text="Actifs" styleClass="kpi-trend-label"/>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2c-currency-usd"
+                              iconSize="24"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Achats" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalAchats" text="0 DT" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Depuis le début" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fffbeb;">
+                    <FontIcon iconLiteral="mdi2c-clock-outline"
+                              iconSize="24"
+                              iconColor="#f59e0b"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Bons En Attente" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblBonsEnAttente" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="À traiter" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #f3e8ff;">
+                    <FontIcon iconLiteral="mdi2c-calendar-plus"
+                              iconSize="24"
+                              iconColor="#8b5cf6"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Nouveaux ce mois" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblNouveauxFournisseurs" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Ce mois" styleClass="kpi-sub"/>
+        </VBox>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         BARRE D'OUTILS
+         ══════════════════════════════════════════ -->
+    <HBox spacing="14" alignment="CENTER_LEFT" styleClass="kpi-grid">
+
+        <!-- Groupe recherche -->
+        <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+            <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2m-magnify"
+                          iconSize="16"
+                          iconColor="#94a3b8"/>
+                <TextField fx:id="searchFournisseur"
+                           promptText="Rechercher par nom, code, téléphone..."
+                           styleClass="search-field-pro"
+                           prefWidth="280"/>
+            </HBox>
+            <Button text="Filtrer" styleClass="btn-filter" onAction="#handleResetRecherche">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-filter-variant"
+                              iconSize="14"
+                              iconColor="#6366f1"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Groupe actions -->
+        <HBox spacing="10">
+            <Button styleClass="btn-icon" onAction="#handleActualiser">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-reload"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button text="+ Nouveau fournisseur"
+                    styleClass="btn-primary-pro"
+                    onAction="#handleNouveauFournisseur"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         TABLEAU FOURNISSEURS PREMIUM
+         ══════════════════════════════════════════ -->
+    <TableView fx:id="tableFournisseurs"
+               VBox.vgrow="ALWAYS"
+               styleClass="table-premium"
+               prefHeight="500">
+
+        <columns>
+            <TableColumn fx:id="colCode" text="Code" prefWidth="100" minWidth="80"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="180" minWidth="140"/>
+            <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="140" minWidth="110"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="200" minWidth="160"/>
+            <TableColumn fx:id="colVille" text="Ville" prefWidth="120" minWidth="90"/>
+            <TableColumn fx:id="colDateCreation" text="Date Création" prefWidth="130" minWidth="110"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="140" minWidth="120"/>
+        </columns>
+
+        <placeholder>
+            <VBox alignment="CENTER" spacing="16">
+                <StackPane styleClass="empty-icon-pro">
+                    <FontIcon iconLiteral="mdi2f-factory"
+                              iconSize="56"
+                              iconColor="#cbd5e1"/>
+                </StackPane>
+                <Label text="Aucun fournisseur trouvé" styleClass="empty-text"/>
+                <Button text="Ajouter un fournisseur" styleClass="btn-primary-pro" onAction="#handleNouveauFournisseur"/>
+            </VBox>
+        </placeholder>
+
+    </TableView>
+
+</VBox>

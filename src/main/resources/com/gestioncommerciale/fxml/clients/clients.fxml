@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.ClientController"
+      styleClass="stock-root"
+      spacing="0"
+      alignment="CENTER">
+
+    <padding>
+        <Insets top="30" right="40" bottom="28" left="40"/>
+    </padding>
+
+    <!-- ══════════════════════════════════════════
+         EN-TÊTE DE PAGE
+         ══════════════════════════════════════════ -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2a-account-group"
+                      iconSize="24"
+                      iconColor="#0ea5e9"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Gestion des clients" styleClass="page-title"/>
+            <Label text="Gérez vos clients et suivez votre chiffre d'affaires"
+                   styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         KPI CARDS MODERNES
+         ══════════════════════════════════════════ -->
+    <HBox spacing="20" styleClass="kpi-grid">
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg"
+                           style="-fx-background-color: #eff6ff;">
+                    <FontIcon iconLiteral="mdi2a-account-group"
+                              iconSize="24"
+                              iconColor="#0ea5e9"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Clients" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalClients" text="0"
+                           styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg"
+                           style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2c-currency-usd"
+                              iconSize="24"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Chiffre d'Affaires" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblChiffreAffaires" text="0 DT"
+                           styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Total factures payées" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg"
+                           style="-fx-background-color: #fef2f2;">
+                    <FontIcon iconLiteral="mdi2a-alert-circle-outline"
+                              iconSize="24"
+                              iconColor="#ef4444"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Montant Impayé" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblMontantImpaye" text="0 DT"
+                           styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Factures non réglées" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg"
+                           style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2a-account-plus-outline"
+                              iconSize="24"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Nouveaux ce mois" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblNouveauxClients" text="0"
+                           styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Clients ajoutés ce mois" styleClass="kpi-sub"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         BARRE D'OUTILS
+         ══════════════════════════════════════════ -->
+    <HBox spacing="14" alignment="CENTER_LEFT" style="-fx-padding: 0 0 16 0;">
+
+        <!-- Groupe recherche -->
+        <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+            <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2m-magnify"
+                          iconSize="16"
+                          iconColor="#94a3b8"/>
+                <TextField fx:id="searchClient"
+                           promptText="Rechercher par nom, email, ville..."
+                           styleClass="search-field-pro"
+                           prefWidth="300"/>
+            </HBox>
+            <Button text="Réinitialiser"
+                    styleClass="btn-filter"
+                    onAction="#handleResetRecherche">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-refresh"
+                              iconSize="14"
+                              iconColor="#6366f1"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Groupe actions -->
+        <HBox spacing="10">
+            <!-- <Button styleClass="btn-icon" onAction="#handleActualiser">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-reload"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button> -->
+            <Button text="+ Nouveau client"
+                    styleClass="btn-primary-pro"
+                    onAction="#handleNouveauClient"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- ══════════════════════════════════════════
+         TABLE CLIENTS
+         ══════════════════════════════════════════ -->
+    <TableView fx:id="tableClients"
+               VBox.vgrow="ALWAYS"
+               styleClass="table-premium"
+               prefHeight="500">
+
+        <columns>
+            <TableColumn fx:id="colCode"
+                         text="Code"
+                         prefWidth="100" minWidth="80"/>
+            <TableColumn fx:id="colNom"
+                         text="Nom"
+                         prefWidth="160" minWidth="120"/>
+            <TableColumn fx:id="colTelephone"
+                         text="Téléphone"
+                         prefWidth="140" minWidth="110"/>
+            <TableColumn fx:id="colEmail"
+                         text="Email"
+                         prefWidth="190" minWidth="150"/>
+            <TableColumn fx:id="colVille"
+                         text="Ville"
+                         prefWidth="120" minWidth="90"/>
+            <TableColumn fx:id="colSolde"
+                         text="Solde"
+                         prefWidth="120" minWidth="100"/>
+            <TableColumn fx:id="colDateCreation"
+                         text="Date Création"
+                         prefWidth="130" minWidth="110"/>
+            <TableColumn fx:id="colActions"
+                         text="Actions"
+                         prefWidth="130" minWidth="110"/>
+        </columns>
+
+        <placeholder>
+            <VBox alignment="CENTER" spacing="16">
+                <StackPane styleClass="empty-icon-pro">
+                    <FontIcon iconLiteral="mdi2a-account-group-outline"
+                              iconSize="56"
+                              iconColor="#cbd5e1"/>
+                </StackPane>
+                <Label text="Aucun client trouvé" styleClass="empty-text"/>
+                <Button text="Ajouter un client"
+                        styleClass="btn-primary-pro"
+                        onAction="#handleNouveauClient"/>
+            </VBox>
+        </placeholder>
+
+    </TableView>
+
+</VBox>

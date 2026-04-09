@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.FactureController"
+      styleClass="stock-root"
+      spacing="0">
+      <padding>
+        <Insets top="24" right="28" bottom="28" left="28"/>
+      </padding>
+
+      <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2r-receipt"
+                      iconSize="24"
+                      iconColor="#6366f1"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Gestion des factures" styleClass="page-title"/>
+            <Label text="Suivez vos factures et gérez les paiements" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+      <HBox spacing="20" styleClass="kpi-grid">
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2f-file-document-outline"
+                              iconSize="24"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Factures" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalFactures" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Toutes périodes" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fffbeb;">
+                    <FontIcon iconLiteral="mdi2c-clock-outline"
+                              iconSize="24"
+                              iconColor="#f59e0b"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Non Payées" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblNonPayees" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="En attente de paiement" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2c-check-circle"
+                              iconSize="24"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Payées" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblPayees" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Réglées" styleClass="kpi-sub"/>
+        </VBox>
+
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #f3e8ff;">
+                    <FontIcon iconLiteral="mdi2c-chart-line"
+                              iconSize="24"
+                              iconColor="#8b5cf6"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Chiffre d'Affaires" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblChiffreAffaires" text="0 DT" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Factures payées" styleClass="kpi-sub"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="14" alignment="CENTER_LEFT"
+          styleClass="kpi-grid">
+
+        <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+            <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2m-magnify"
+                          iconSize="16"
+                          iconColor="#94a3b8"/>
+                <TextField fx:id="searchFacture"
+                           promptText="Rechercher par numéro ou client..."
+                           styleClass="search-field-pro"
+                           prefWidth="260"/>
+            </HBox>
+            <ComboBox fx:id="filterStatut"
+                      styleClass="combo-pro"
+                      prefWidth="150"
+                      promptText="Tous les statuts"/>
+            <Button text="Filtrer" styleClass="btn-filter" onAction="#handleResetFiltres">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-filter-variant"
+                              iconSize="14"
+                              iconColor="#6366f1"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <HBox HBox.hgrow="ALWAYS"/>
+
+         <HBox spacing="10">
+            <Button styleClass="btn-icon" onAction="#handleActualiser">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-reload"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button styleClass="btn-icon">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2d-download-outline"
+                              iconSize="16"
+                              iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button text="+ Nouvelle facture"
+                    styleClass="btn-primary-pro"
+                    onAction="#handleNouvelleFacture"/>
+        </HBox>
+
+    </HBox>
+        <TableView fx:id="tableFactures"
+                   VBox.vgrow="ALWAYS"
+                    styleClass="table-premium"
+                    prefHeight="500">
+
+            <columns>
+            <TableColumn fx:id="colNumero" text="Numéro" prefWidth="130"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="160"/>
+            <TableColumn fx:id="colDateFacture" text="Date" prefWidth="110"/>
+            <TableColumn fx:id="colDateEcheance" text="Échéance" prefWidth="110"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+            <TableColumn fx:id="colTotalHT" text="Total HT" prefWidth="110"/>
+            <TableColumn fx:id="colTotalTTC" text="Total TTC" prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="260"/>
+        </columns>
+
+        <placeholder>
+            <VBox alignment="CENTER" spacing="16">
+                <StackPane styleClass="empty-icon-pro">
+                    <FontIcon iconLiteral="mdi2r-receipt"
+                              iconSize="56"
+                              iconColor="#cbd5e1"/>
+                </StackPane>
+                <Label text="Aucune facture trouvée" styleClass="empty-text"/>
+                <Button text="+ Nouvelle facture" styleClass="btn-primary-pro" onAction="#handleNouvelleFacture"/>
+            </VBox>
+        </placeholder>
+
+        </TableView>
+
+    
+
+</VBox>

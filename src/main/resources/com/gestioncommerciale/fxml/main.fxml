@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.MainController"
+      styleClass="main-root"
+      spacing="0">
+
+    <!-- Topbar améliorée -->
+    <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <StackPane styleClass="logo-container">
+                <FontIcon iconLiteral="mdi2s-store"
+                          iconSize="22"
+                          iconColor="#ffffff"/>
+            </StackPane>
+            <Label text="Gestion Commerciale"
+                   styleClass="topbar-brand"/>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <!-- Statistiques rapides -->
+        <HBox styleClass="quick-stats" spacing="16" alignment="CENTER">
+            <HBox styleClass="stat-card" spacing="8" alignment="CENTER">
+                <StackPane styleClass="stat-icon-container">
+                    <FontIcon iconLiteral="mdi2p-package-variant"
+                              iconSize="16"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox alignment="CENTER_LEFT" spacing="0">
+                    <Label text="245" styleClass="stat-number"/>
+                    <Label text="Produits" styleClass="stat-label"/>
+                </VBox>
+            </HBox>
+            
+            <Region styleClass="stat-separator"/>
+            
+            <HBox styleClass="stat-card" spacing="8" alignment="CENTER">
+                <StackPane styleClass="stat-icon-container">
+                    <FontIcon iconLiteral="mdi2a-account-group"
+                              iconSize="16"
+                              iconColor="#0ea5e9"/>
+                </StackPane>
+                <VBox alignment="CENTER_LEFT" spacing="0">
+                    <Label text="48" styleClass="stat-number"/>
+                    <Label text="Clients" styleClass="stat-label"/>
+                </VBox>
+            </HBox>
+            
+            <Region styleClass="stat-separator"/>
+            
+            <HBox styleClass="stat-card" spacing="8" alignment="CENTER">
+                <StackPane styleClass="stat-icon-container">
+                    <FontIcon iconLiteral="mdi2r-receipt"
+                              iconSize="16"
+                              iconColor="#10b981"/>
+                </StackPane>
+                <VBox alignment="CENTER_LEFT" spacing="0">
+                    <Label text="124" styleClass="stat-number"/>
+                    <Label text="Factures" styleClass="stat-label"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <Label fx:id="dateLabel" styleClass="topbar-date"/>
+
+        <Button text="Déconnexion"
+                styleClass="topbar-logout-btn"
+                onAction="#handleLogout">
+            <graphic>
+                <FontIcon iconLiteral="mdi2l-logout"
+                          iconSize="16"
+                          iconColor="#ef4444"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <ScrollPane fx:id="mainScroll"
+                fitToWidth="true"
+                styleClass="main-scroll"
+                VBox.vgrow="ALWAYS">
+        
+        <VBox spacing="28" styleClass="main-content">
+            <padding>
+                <Insets top="10" right="32" bottom="32" left="32"/>
+            </padding>
+
+            <!-- Bannière de bienvenue améliorée -->
+            <HBox styleClass="welcome-banner" alignment="CENTER_LEFT" spacing="20">
+                <StackPane styleClass="avatar-container">
+                    <FontIcon iconLiteral="mdi2a-account-circle"
+                              iconSize="44"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="4">
+                    <Label fx:id="welcomeLabel"
+                           text="Bonjour, Administrateur"
+                           styleClass="welcome-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label fx:id="adminLabel"
+                               text="Bienvenue sur votre tableau de bord"
+                               styleClass="welcome-subtitle"/>
+                        <StackPane styleClass="welcome-badge">
+                            <Label text="Admin" styleClass="welcome-badge-text"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox styleClass="online-badge-modern" alignment="CENTER" spacing="8">
+                    <StackPane styleClass="online-dot">
+                        <FontIcon iconLiteral="mdi2c-check-circle"
+                                  iconSize="12"
+                                  iconColor="#10b981"/>
+                    </StackPane>
+                    <Label text="Connecté" styleClass="online-label-modern"/>
+                </HBox>
+            </HBox>
+
+            <!-- Section Actions rapides -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="section-icon">
+                    <FontIcon iconLiteral="mdi2l-lightning-bolt"
+                              iconSize="18"
+                              iconColor="#6366f1"/>
+                </StackPane>
+                <Label text="Actions rapides"
+                       styleClass="section-title-main"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Toutes les fonctionnalités" styleClass="section-subtitle"/>
+            </HBox>
+
+            <!-- Grille des modules -->
+            <GridPane styleClass="modules-grid"
+                      hgap="20" vgap="20" 
+                      alignment="CENTER"
+                      GridPane.halignment="CENTER">
+                
+                <padding>
+                    <Insets left="40" right="40"/>
+                </padding>
+
+                <!-- Ligne 1 - Modules principaux -->
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0"
+                      onMouseClicked="#handleStock">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2p-package-variant"
+                                  iconSize="32" iconColor="#6366f1"/>
+                    </StackPane>
+                    <Label text="Stock / Produits" styleClass="module-label"/>
+                    <Label text="Gérer les produits" styleClass="module-desc"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0"
+                      onMouseClicked="#handleClients">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2a-account-group"
+                                  iconSize="32" iconColor="#0ea5e9"/>
+                    </StackPane>
+                    <Label text="Clients" styleClass="module-label"/>
+                    <Label text="Gérer les clients" styleClass="module-desc"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="2" GridPane.rowIndex="0"
+                      onMouseClicked="#handleFournisseurs">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2f-factory"
+                                  iconSize="32" iconColor="#f59e0b"/>
+                    </StackPane>
+                    <Label text="Fournisseurs" styleClass="module-label"/>
+                    <Label text="Gérer les fournisseurs" styleClass="module-desc"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0"
+                      onMouseClicked="#handleFactures">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2r-receipt"
+                                  iconSize="32" iconColor="#10b981"/>
+                    </StackPane>
+                    <Label text="Factures" styleClass="module-label"/>
+                    <Label text="Gérer les factures" styleClass="module-desc"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="4" GridPane.rowIndex="0"
+                      onMouseClicked="#handleDevis">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2f-file-document-outline"
+                                  iconSize="32" iconColor="#8b5cf6"/>
+                    </StackPane>
+                    <Label text="Devis" styleClass="module-label"/>
+                    <Label text="Gérer les devis" styleClass="module-desc"/>
+                </VBox>
+
+                <!-- Ligne 2 - Modules secondaires -->
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="0" GridPane.rowIndex="1"
+                      onMouseClicked="#handleBonsCommande">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2c-clipboard-list-outline"
+                                  iconSize="28" iconColor="#f97316"/>
+                    </StackPane>
+                    <Label text="Bons de commande" styleClass="module-label"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1"
+                      onMouseClicked="#handleBonsLivraison">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2t-truck-delivery-outline"
+                                  iconSize="28" iconColor="#06b6d4"/>
+                    </StackPane>
+                    <Label text="Bons de livraison" styleClass="module-label"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="2" GridPane.rowIndex="1"
+                      onMouseClicked="#handleBonsRetour">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2u-undo-variant"
+                                  iconSize="28" iconColor="#ec4899"/>
+                    </StackPane>
+                    <Label text="Bons de retour" styleClass="module-label"/>
+                </VBox>
+
+                <VBox styleClass="module-card"
+                      alignment="CENTER" spacing="12"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1"
+                      onMouseClicked="#handleParametres">
+                    <StackPane styleClass="module-icon-container">
+                        <FontIcon iconLiteral="mdi2c-cog-outline"
+                                  iconSize="28" iconColor="#64748b"/>
+                    </StackPane>
+                    <Label text="Paramètres" styleClass="module-label"/>
+                </VBox>
+
+            </GridPane>
+
+        </VBox>
+    </ScrollPane>
+
+    <StackPane fx:id="contentArea"
+               VBox.vgrow="ALWAYS"
+               styleClass="content-area"
+               managed="false"
+               visible="false"/>
+</VBox>

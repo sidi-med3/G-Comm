@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestioncommerciale.controllers.BonLivraisonController"
+      styleClass="stock-root"
+      spacing="0">
+     <padding>
+        <Insets top="24" right="28" bottom="28" left="28"/>
+     </padding>
+   
+   <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header">
+        <StackPane styleClass="header-icon">
+            <FontIcon iconLiteral="mdi2t-truck-delivery-outline"
+                      iconSize="24" iconColor="#3b82f6"/>
+        </StackPane>
+        <VBox spacing="2">
+            <Label text="Bons de Livraison" styleClass="page-title"/>
+            <Label text="Suivez vos livraisons et leur statut"
+                   styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+   </HBox>
+
+   <HBox spacing="20" styleClass="kpi-grid">
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eef2ff;">
+                    <FontIcon iconLiteral="mdi2t-truck-delivery-outline"
+                              iconSize="24" iconColor="#6366f1"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total Bons" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblTotalBons" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Toutes périodes" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #eff6ff;">
+                    <FontIcon iconLiteral="mdi2t-truck-outline"
+                              iconSize="24" iconColor="#3b82f6"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="En Cours" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblEnCours" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Livraisons en transit" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #ecfdf5;">
+                    <FontIcon iconLiteral="mdi2t-truck-check-outline"
+                              iconSize="24" iconColor="#10b981"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Livrés" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblLivres" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Livraisons effectuées" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card-modern" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="kpi-icon-bg" style="-fx-background-color: #fef2f2;">
+                    <FontIcon iconLiteral="mdi2c-close-circle-outline"
+                              iconSize="24" iconColor="#ef4444"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Annulés" styleClass="kpi-label-modern"/>
+                    <Label fx:id="lblAnnules" text="0" styleClass="kpi-value-modern"/>
+                </VBox>
+            </HBox>
+            <Label text="Livraisons annulées" styleClass="kpi-sub"/>
+        </VBox>
+
+    </HBox>
+
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="kpi-grid">
+
+        <HBox styleClass="search-group" alignment="CENTER_LEFT" spacing="10">
+            <HBox styleClass="search-box-pro" alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2m-magnify"
+                          iconSize="16" iconColor="#94a3b8"/>
+                <TextField fx:id="searchBon"
+                           promptText="Rechercher par numéro, client ou facture..."
+                           styleClass="search-field-pro"
+                           prefWidth="280"/>
+            </HBox>
+            <ComboBox fx:id="filterStatut"
+                      styleClass="combo-pro"
+                      prefWidth="150"
+                      promptText="Tous les statuts"/>
+            <Button text="Filtrer" styleClass="btn-filter" onAction="#handleResetFiltres">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-filter-variant"
+                              iconSize="14" iconColor="#6366f1"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <HBox HBox.hgrow="ALWAYS"/>
+
+        <HBox spacing="10">
+            <Button styleClass="btn-icon" onAction="#handleActualiser">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-reload"
+                              iconSize="16" iconColor="#64748b"/>
+                </graphic>
+            </Button>
+            <Button text="+ Nouveau bon"
+                    styleClass="btn-primary-pro"
+                    onAction="#handleNouveauBon"/>
+        </HBox>
+
+    </HBox>
+
+        <TableView fx:id="tableBons"
+               VBox.vgrow="ALWAYS"
+               styleClass="table-premium"
+               prefHeight="500">
+        <columns>
+            <TableColumn fx:id="colNumero"        text="Numéro"          prefWidth="120"/>
+            <TableColumn fx:id="colClient"        text="Client"          prefWidth="140"/>
+            <TableColumn fx:id="colFacture"       text="Facture"         prefWidth="120"/>
+            <TableColumn fx:id="colDateLivraison" text="Date livraison"  prefWidth="120"/>
+            <TableColumn fx:id="colAdresse"       text="Adresse"         prefWidth="160"/>
+            <TableColumn fx:id="colStatut"        text="Statut"          prefWidth="100"/>
+            <TableColumn fx:id="colActions"       text="Actions"         prefWidth="240"/>
+        </columns>
+
+        <placeholder>
+            <VBox alignment="CENTER" spacing="16">
+                <StackPane styleClass="empty-icon-pro">
+                    <FontIcon iconLiteral="mdi2t-truck-delivery-outline"
+                              iconSize="56" iconColor="#cbd5e1"/>
+                </StackPane>
+                <Label text="Aucun bon de livraison trouvé" styleClass="empty-text"/>
+                <Button text="+ Nouveau bon"
+                        styleClass="btn-primary-pro"
+                        onAction="#handleNouveauBon"/>
+            </VBox>
+        </placeholder>
+
+    </TableView>
+
+</VBox>
